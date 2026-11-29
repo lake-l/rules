@@ -1,6 +1,6 @@
 {
-  "revision": "sync-8ebe75b5e74b88d661e75a4a055e8085bde70d51ed856bc444fe9682f27de531",
-  "updatedAt": "2026-11-28T02:00:25.514922+00:00",
+  "revision": "sync-6c9c1a3049cce02a09751292aa189f6a034f7fcf92c89a287b97ba3046189b0f",
+  "updatedAt": "2026-11-29T00:40:41.200964+00:00",
   "sources": {
     "00-private.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -8,7 +8,7 @@
     },
     "01-BanAD.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list",
-      "count": 590
+      "count": 589
     },
     "02-category-ads-all.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
@@ -124,7 +124,7 @@
     },
     "12-ProxyMedia.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ProxyMedia.list",
-      "count": 308
+      "count": 309
     },
     "23-spotify.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/spotify.list",
@@ -148,7 +148,7 @@
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
-      "count": 635
+      "count": 643
     },
     "audit-geoip-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list",
@@ -156,12 +156,12 @@
     },
     "easyprivacy-current.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyPrivacy.list",
-      "count": 40332
+      "count": 40351
     }
   },
   "groups": {
     "preset-0": 140,
-    "preset-1": 42558,
+    "preset-1": 42576,
     "preset-biliintl": 11,
     "preset-cn-services": 513,
     "preset-2": 219,
@@ -173,11 +173,11 @@
     "preset-8": 16,
     "preset-9": 77,
     "preset-10": 96,
-    "preset-11": 329,
+    "preset-11": 330,
     "preset-12": 1078,
     "preset-13": 758,
     "preset-14": 1666,
-    "preset-15": 5818,
+    "preset-15": 5821,
     "preset-cn-ip": 9735
   }
 }
