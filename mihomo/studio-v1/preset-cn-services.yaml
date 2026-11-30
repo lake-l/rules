@@ -511,6 +511,6 @@ payload:
   - "DOMAIN-SUFFIX,doubaoapps.com"
   - "DOMAIN-SUFFIX,cdrcb.com"
   - "DOMAIN-SUFFIX,cdrcbank.com"
-  - "DOMAIN-SUFFIX,ibangbank.com"
   - "DOMAIN-SUFFIX,95508.com"
+  - "DOMAIN-SUFFIX,ibangbank.com"
   - "DOMAIN-SUFFIX,bocd.com.cn"
