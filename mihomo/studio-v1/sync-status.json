@@ -1,6 +1,6 @@
 {
-  "revision": "sync-7ff8e2ee2a26a5667be7196bc88e02b73549fe57c0477a0b9c88f1ab9b1fabf4",
-  "updatedAt": "2026-11-30T01:23:03.499286+00:00",
+  "revision": "sync-50b7273f24dacc37c64dd6d0071dfbd76d950f3a86984aae8fcb96663908d901",
+  "updatedAt": "2026-12-01T08:58:22.699164+00:00",
   "sources": {
     "00-private.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
