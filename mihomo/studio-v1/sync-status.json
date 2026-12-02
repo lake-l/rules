@@ -1,6 +1,6 @@
 {
-  "revision": "sync-50b7273f24dacc37c64dd6d0071dfbd76d950f3a86984aae8fcb96663908d901",
-  "updatedAt": "2026-12-01T08:58:22.699164+00:00",
+  "revision": "sync-d1f5ed6ee1f6f0324f84101505a4ea5b73521ea6f9df430c88082801c2223fe9",
+  "updatedAt": "2026-12-02T15:39:24.621107+00:00",
   "sources": {
     "00-private.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -40,7 +40,7 @@
     },
     "audit-category-ai-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-cn.list",
-      "count": 129
+      "count": 133
     },
     "audit-geosite-category-bank-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.list",
@@ -140,11 +140,11 @@
     },
     "28-apple.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
-      "count": 1668
+      "count": 1673
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
-      "count": 5458
+      "count": 5461
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
@@ -163,7 +163,7 @@
     "preset-0": 140,
     "preset-1": 42576,
     "preset-biliintl": 11,
-    "preset-cn-services": 513,
+    "preset-cn-services": 517,
     "preset-2": 219,
     "preset-3": 178,
     "preset-4": 24,
@@ -176,8 +176,8 @@
     "preset-11": 330,
     "preset-12": 1078,
     "preset-13": 758,
-    "preset-14": 1666,
-    "preset-15": 5821,
+    "preset-14": 1671,
+    "preset-15": 5824,
     "preset-cn-ip": 9735
   }
 }
