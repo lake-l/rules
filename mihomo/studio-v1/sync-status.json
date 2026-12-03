@@ -1,6 +1,6 @@
 {
-  "revision": "sync-d1f5ed6ee1f6f0324f84101505a4ea5b73521ea6f9df430c88082801c2223fe9",
-  "updatedAt": "2026-12-02T15:39:24.621107+00:00",
+  "revision": "sync-8a629b4ae56d065dc2fe64462b337b86063122336792a1952c53a7981bd47cae",
+  "updatedAt": "2026-12-03T20:11:44.996063+00:00",
   "sources": {
     "00-private.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -48,7 +48,7 @@
     },
     "24-category-ai-!cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
-      "count": 219
+      "count": 223
     },
     "18-youtube.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
@@ -144,7 +144,7 @@
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
-      "count": 5461
+      "count": 5551
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
@@ -164,7 +164,7 @@
     "preset-1": 42576,
     "preset-biliintl": 11,
     "preset-cn-services": 517,
-    "preset-2": 219,
+    "preset-2": 223,
     "preset-3": 178,
     "preset-4": 24,
     "preset-5": 223,
@@ -177,7 +177,7 @@
     "preset-12": 1078,
     "preset-13": 758,
     "preset-14": 1671,
-    "preset-15": 5824,
+    "preset-15": 5913,
     "preset-cn-ip": 9735
   }
 }
