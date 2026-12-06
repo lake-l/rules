@@ -14,12 +14,12 @@ class SyncTests(unittest.TestCase):
         with patch.object(sync, 'check_routes') as routes:
             retained = {}
             result = sync.build(manifest, corrections, {'cn': old[:16]}, old, retained)
-            self.assertEqual(result[0]['rules'], old[1:])
+            self.assertEqual(result[0]['rules'], sorted(old[1:]))
             self.assertEqual(retained['preset-cn-ip']['candidateCount'], 15)
             routes.assert_called_once_with(result)
             retained = {}
             result = sync.build(manifest, corrections, {'cn': old[1:]}, old, retained)
-            self.assertEqual(result[0]['rules'], old[1:])
+            self.assertEqual(result[0]['rules'], sorted(old[1:]))
             self.assertEqual(retained, {})
             with self.assertRaisesRegex(ValueError, 'Unexpected group size'):
                 sync.build(manifest, corrections, {'cn': old[:16]})
@@ -136,7 +136,11 @@ class DeterministicOutputTests(unittest.TestCase):
                 original = {p.name: p.read_bytes() for p in out.iterdir()}
                 for seed in range(3):
                     for rows in sources.values():
-                        random.Random(seed).shuffle(rows)
+                        # Mixed DNS-resolution modes intentionally retain upstream order.
+                        all_passive = all(r.startswith('DOMAIN') or (r.startswith('IP-CIDR') and r.endswith(',no-resolve')) for r in rows)
+                        all_resolving = all(r.startswith('IP-CIDR') and r.count(',') == 1 for r in rows)
+                        if all_passive or all_resolving:
+                            random.Random(seed).shuffle(rows)
                     self.assertEqual(sync.build(manifest, overrides, sources), expected)
                     sync.run()
                     self.assertEqual({p.name: p.read_bytes() for p in out.iterdir()}, original)

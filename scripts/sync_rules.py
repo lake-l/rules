@@ -166,6 +166,19 @@ def build(manifest, overrides, sources, previous_ip=None, retained=None):
             rows = exclude_networks(rows, correction['excludeNetworks'])
         for rule in rows:
             validate_rule(rule)
+        minimum = max(1, group['baselineCount'] * .6)
+        maximum = max(100, group['baselineCount'] * 2)
+        if group['id'] == 'preset-cn-ip' and previous_ip and retained is not None:
+            before = set(previous_ip)
+            if len(rows) < minimum or len(before.difference(rows)) > max(10, len(before) * .2):
+                # Only reuse a previously validated IP fallback. Apply today's
+                # exclusions again and run all group and routing checks below.
+                retained[group['id']] = {'candidateCount': len(rows), 'previousCount': len(before)}
+                preserved = [r for r in previous_ip if r not in excluded and r.split(',')[0] not in correction.get('dropTypes', [])]
+                rows = exclude_networks(list(dict.fromkeys(correction['add'] + preserved)), correction.get('excludeNetworks', []))
+                for rule in rows:
+                    validate_rule(rule)
+                print('::warning::Domestic IP source changed substantially; retaining the last validated ranges. See sync-status.json.')
         # Only reorder predicates with order-independent matching. Mixed resolving
         # and non-resolving rules can change metadata.DstIP during evaluation.
         # Keep those (and process/port rules) in upstream order. Group priority,
@@ -177,7 +190,7 @@ def build(manifest, overrides, sources, previous_ip=None, retained=None):
         resolving_ips = all(p[0] in ('IP-CIDR', 'IP-CIDR6') and len(p) == 2 for p in parts)
         if passive or resolving_ips:
             rows = sorted(rows)
-        if len(rows) < max(1, group['baselineCount'] * .6) or len(rows) > max(100, group['baselineCount'] * 2):
+        if len(rows) < minimum or len(rows) > maximum:
             raise ValueError('Unexpected group size: ' + group['id'])
         blocks.append({k: group[k] for k in ('id', 'name', 'target')} | {'rules': rows})
     if sum(len(b['rules']) for b in blocks) > 150000:
