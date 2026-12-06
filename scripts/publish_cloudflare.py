@@ -236,6 +236,15 @@ def run(kernel, root=ROOT):
     try:
         layout = request_json(destination + '/internal/rule-layout', token=token)
     except urllib.error.HTTPError as error:
+        if error.code == 409:
+            try:
+                response = json.loads(error.read(4096))
+            except (ValueError, UnicodeError):
+                response = None
+            reason = response.get('error') if isinstance(response, dict) else None
+            reasons = {'Automatic publishing has not been enabled for this subscription': 'template_unavailable',
+                       'Configuration changed manually; re-enable automatic publishing for the new configuration': 'configuration_unbound'}
+            print(sync.compact({'worker_layout_check': reasons.get(reason, 'unknown') if isinstance(reason, str) else 'unknown'}))
         if error.code == 401:
             # These fields describe this public repository and workflow;
             # neither the signed bearer credential nor private YAML is logged.
