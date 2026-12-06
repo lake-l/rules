@@ -1,6 +1,12 @@
 {
-  "revision": "sync-8a629b4ae56d065dc2fe64462b337b86063122336792a1952c53a7981bd47cae",
-  "updatedAt": "2026-12-03T20:11:44.996063+00:00",
+  "revision": "sync-bbdc75d13a536c36653050066c8fb32bb45bb56d542dab2d24b5ff3ce7fb0932",
+  "updatedAt": "2026-12-06T07:11:52.240888+00:00",
+  "retainedGroups": {
+    "preset-cn-ip": {
+      "candidateCount": 5402,
+      "previousCount": 9735
+    }
+  },
   "sources": {
     "00-private.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/private.list",
@@ -12,7 +18,7 @@
     },
     "02-category-ads-all.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
-      "count": 909
+      "count": 911
     },
     "03-BanProgramAD.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list",
@@ -48,7 +54,7 @@
     },
     "24-category-ai-!cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
-      "count": 223
+      "count": 227
     },
     "18-youtube.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
@@ -144,7 +150,7 @@
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
-      "count": 5551
+      "count": 5574
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
@@ -152,7 +158,7 @@
     },
     "audit-geoip-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list",
-      "count": 9735
+      "count": 5402
     },
     "easyprivacy-current.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyPrivacy.list",
@@ -161,10 +167,10 @@
   },
   "groups": {
     "preset-0": 140,
-    "preset-1": 42576,
+    "preset-1": 42578,
     "preset-biliintl": 11,
     "preset-cn-services": 517,
-    "preset-2": 223,
+    "preset-2": 227,
     "preset-3": 178,
     "preset-4": 24,
     "preset-5": 223,
@@ -177,7 +183,7 @@
     "preset-12": 1078,
     "preset-13": 758,
     "preset-14": 1671,
-    "preset-15": 5913,
+    "preset-15": 5936,
     "preset-cn-ip": 9735
   }
 }
