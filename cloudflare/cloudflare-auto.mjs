@@ -15,6 +15,10 @@ const validFragment = content => {
   const rows = content.slice(0, -1).split('\n');
   return rows.length > 0 && rows.every(row => /^  - "(?:[^"\\\r\n]|\\(?:["\\/bfnrt]|u[0-9a-fA-F]{4}))*"$/.test(row));
 };
+export function currentRuleTemplate(configured, current) {
+  if (!configured?.enabled || !current || current.sha256 === configured.baseHash || current.automation?.templateId === configured.id) return configured;
+  return current.uploadTemplate || configured;
+}
 export async function handleAutomaticRules(request, env, authorize = authorizeGitHub) {
   const path = new URL(request.url).pathname;
   if (!['/internal/rule-layout', '/internal/rule-publish'].includes(path)) return null;
@@ -22,9 +26,10 @@ export async function handleAutomaticRules(request, env, authorize = authorizeGi
   if (!await authorize(request, {onFailure: code => failureCode = code})) return reply(401, {error: 'GitHub workflow authentication required', code: failureCode});
   if (path === '/internal/rule-layout' && request.method !== 'GET' || path === '/internal/rule-publish' && request.method !== 'POST') return bad(405, 'Method not allowed');
   try {
-    const template = await env.CONFIG.get('automation-template', 'json');
-    if (!template?.enabled || template.schema !== 1 || !Array.isArray(template.slots)) return bad(409, 'Automatic publishing has not been enabled for this subscription');
+    const configured = await env.CONFIG.get('automation-template', 'json');
     const current = await env.CONFIG.get('current', 'json');
+    const template = currentRuleTemplate(configured, current);
+    if (!template?.enabled || template.schema !== 1 || !Array.isArray(template.slots)) return bad(409, 'Automatic publishing has not been enabled for this subscription');
     if (!current?.yaml || current.sha256 !== template.baseHash && current.automation?.templateId !== template.id) return bad(409, 'Configuration changed manually; re-enable automatic publishing for the new configuration');
     // Slot numbers belong to one template. Rebinding the same exact YAML can
     // retain an older publication record whose slot order is different.
@@ -57,6 +62,7 @@ export async function handleAutomaticRules(request, env, authorize = authorizeGi
     if (latest?.sha256 !== current.sha256 || latest?.automation?.revision !== current.automation?.revision) return bad(409, 'Subscription changed during publication; retry with the latest layout');
     const updatedAt = body.revision === previousRevision ? current.updatedAt : new Date().toISOString(), sha256 = body.revision === previousRevision ? current.sha256 : await hash(yaml);
     const result = {yaml, sha256, updatedAt, automation: {templateId: template.id, revision: body.revision, sourceUpdatedAt: body.sourceUpdatedAt, sourceCommit: body.sourceCommit, counts, publishedAt: new Date().toISOString()}};
+    if (template === current.uploadTemplate) result.uploadTemplate = template;
     const payload = JSON.stringify(result); if (new TextEncoder().encode(payload).length > 25 * 1024 * 1024) return bad(422, 'Storage size limit exceeded');
     await env.CONFIG.put('current', payload);
     return reply(200, {changed: sha256 !== current.sha256, sha256, revision: body.revision, updatedAt});

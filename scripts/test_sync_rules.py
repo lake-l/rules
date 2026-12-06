@@ -7,6 +7,23 @@ from unittest.mock import patch
 import sync_rules as sync
 
 class SyncTests(unittest.TestCase):
+    def test_domestic_ip_shrink_keeps_only_validated_ranges_until_recovery(self):
+        old = [f'IP-CIDR,192.0.{i}.0/24' for i in range(30)]
+        manifest = {'groups': [{'id': 'preset-cn-ip', 'name': 'CN', 'target': 'CN', 'sources': ['cn'], 'baselineCount': 30}]}
+        corrections = {'groups': {'preset-cn-ip': {'add': [], 'remove': [], 'excludeNetworks': ['192.0.0.0/24']}}}
+        with patch.object(sync, 'check_routes') as routes:
+            retained = {}
+            result = sync.build(manifest, corrections, {'cn': old[:16]}, old, retained)
+            self.assertEqual(result[0]['rules'], old[1:])
+            self.assertEqual(retained['preset-cn-ip']['candidateCount'], 15)
+            routes.assert_called_once_with(result)
+            retained = {}
+            result = sync.build(manifest, corrections, {'cn': old[1:]}, old, retained)
+            self.assertEqual(result[0]['rules'], old[1:])
+            self.assertEqual(retained, {})
+            with self.assertRaisesRegex(ValueError, 'Unexpected group size'):
+                sync.build(manifest, corrections, {'cn': old[:16]})
+
     def test_dns_option_migration_keeps_network_removal_guard(self):
         old = {'blocks': [{'id': 'preset-cn-ip', 'rules': [f'IP-CIDR,192.0.{i}.0/24,no-resolve' for i in range(40)]}]}
         same = [{'id': 'preset-cn-ip', 'rules': [r.replace(',no-resolve', '') for r in old['blocks'][0]['rules']]}]
