@@ -1,9 +1,9 @@
 {
-  "revision": "sync-bbdc75d13a536c36653050066c8fb32bb45bb56d542dab2d24b5ff3ce7fb0932",
-  "updatedAt": "2026-12-06T07:11:52.240888+00:00",
+  "revision": "sync-cc2dc2ba0fe6ba640dc67cd2f1a312c15427c42f72e64ec85356ee71e4860218",
+  "updatedAt": "2026-12-11T09:45:21.232562+00:00",
   "retainedGroups": {
     "preset-cn-ip": {
-      "candidateCount": 5402,
+      "candidateCount": 5424,
       "previousCount": 9735
     }
   },
@@ -18,7 +18,7 @@
     },
     "02-category-ads-all.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
-      "count": 911
+      "count": 917
     },
     "03-BanProgramAD.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list",
@@ -46,7 +46,7 @@
     },
     "audit-category-ai-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-cn.list",
-      "count": 133
+      "count": 131
     },
     "audit-geosite-category-bank-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-bank-cn.list",
@@ -54,7 +54,7 @@
     },
     "24-category-ai-!cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
-      "count": 227
+      "count": 229
     },
     "18-youtube.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
@@ -150,7 +150,7 @@
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
-      "count": 5574
+      "count": 5573
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
@@ -158,7 +158,7 @@
     },
     "audit-geoip-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geoip/cn.list",
-      "count": 5402
+      "count": 5424
     },
     "easyprivacy-current.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanEasyPrivacy.list",
@@ -167,10 +167,10 @@
   },
   "groups": {
     "preset-0": 140,
-    "preset-1": 42578,
+    "preset-1": 42583,
     "preset-biliintl": 11,
     "preset-cn-services": 517,
-    "preset-2": 227,
+    "preset-2": 229,
     "preset-3": 178,
     "preset-4": 24,
     "preset-5": 223,
