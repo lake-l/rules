@@ -1,6 +1,6 @@
 {
-  "revision": "sync-e13b7a7fd086546d0107e4eb247e6c410a626902d8cef4e95d9f9bf0ad8c86e7",
-  "updatedAt": "2026-12-13T07:59:31.343121+00:00",
+  "revision": "sync-91e0d2a6bbb919265769b14bab61bc218720a891e02d256003b81574730dc113",
+  "updatedAt": "2026-12-16T08:56:49.431123+00:00",
   "retainedGroups": {
     "preset-cn-ip": {
       "candidateCount": 5431,
@@ -18,7 +18,7 @@
     },
     "02-category-ads-all.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.list",
-      "count": 917
+      "count": 916
     },
     "03-BanProgramAD.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list",
@@ -54,11 +54,11 @@
     },
     "24-category-ai-!cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ai-!cn.list",
-      "count": 237
+      "count": 239
     },
     "18-youtube.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/youtube.list",
-      "count": 178
+      "count": 179
     },
     "05-netflix.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/netflix.list",
@@ -138,7 +138,7 @@
     },
     "13-google.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/google.list",
-      "count": 1085
+      "count": 1088
     },
     "27-microsoft.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/microsoft.list",
@@ -150,7 +150,7 @@
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
-      "count": 5573
+      "count": 5571
     },
     "30-ChinaDomain.list": {
       "url": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/ChinaDomain.list",
@@ -170,8 +170,8 @@
     "preset-1": 42583,
     "preset-biliintl": 11,
     "preset-cn-services": 517,
-    "preset-2": 237,
-    "preset-3": 178,
+    "preset-2": 239,
+    "preset-3": 179,
     "preset-4": 24,
     "preset-5": 223,
     "preset-6": 33,
@@ -180,10 +180,10 @@
     "preset-9": 77,
     "preset-10": 96,
     "preset-11": 330,
-    "preset-12": 1084,
+    "preset-12": 1087,
     "preset-13": 758,
     "preset-14": 1671,
-    "preset-15": 5936,
+    "preset-15": 5935,
     "preset-cn-ip": 9735
   }
 }
