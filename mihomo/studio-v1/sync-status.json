@@ -1,6 +1,6 @@
 {
-  "revision": "sync-7909871e08773f23613436275b9ff9593415f931439c945d4f55c6979313e820",
-  "updatedAt": "2026-12-17T00:57:43.721398+00:00",
+  "revision": "sync-7fcd5a823e03791ac3fd5471b08d9fce1d1fb71632453603b1253851e4ed8c6c",
+  "updatedAt": "2026-12-18T22:50:37.797926+00:00",
   "retainedGroups": {
     "preset-cn-ip": {
       "candidateCount": 5427,
@@ -146,7 +146,7 @@
     },
     "28-apple.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/apple.list",
-      "count": 1673
+      "count": 1675
     },
     "audit-geolocation-cn.list": {
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/geolocation-cn.list",
@@ -182,7 +182,7 @@
     "preset-11": 330,
     "preset-12": 1087,
     "preset-13": 758,
-    "preset-14": 1671,
+    "preset-14": 1673,
     "preset-15": 5938,
     "preset-cn-ip": 9735
   }
